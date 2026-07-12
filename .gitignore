@@ -1,0 +1,32 @@
+# Dependency directories
+node_modules/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Build artifacts
+dist/
+build/
+
+# Test and environment files
+.pytest_cache/
+*.log
+.env
+
+# Database files
+*.db-shm
+*.db-wal
+
+# Editor settings
+.vscode/
+
+# Other
+.DS_Store
+
+# Ignore trained ML model files that are too large for GitHub
+TraderPsychologyAI/models/psychology_model.pkl
+
+# Ignore local browser/profile cache files accidentally added by the environment
+.codex/

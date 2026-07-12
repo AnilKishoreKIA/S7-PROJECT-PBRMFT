@@ -1,0 +1,38 @@
+.reports-shell {
+  padding: 16px;
+  color: #f5f5f5;
+}
+
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.report-card,
+.report-item {
+  background: rgba(255,255,255,0.08);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.report-card strong,
+.report-item strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.4rem;
+}
+
+.report-details {
+  display: grid;
+  gap: 12px;
+}
+
+.report-group h3 {
+  margin: 0 0 8px;
+}
+
+.report-item span {
+  color: #cdd6f4;
+}

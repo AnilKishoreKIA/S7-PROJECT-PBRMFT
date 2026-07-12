@@ -1,0 +1,560 @@
+S7 PROJECT - COMPLETE FOLDER STRUCTURE (For AI Training)
+=========================================================
+
+S7 PROJECT/
+├── package.json
+├── package-lock.json
+├── PROJECT_ARCHITECTURE.md
+│
+├── scripts/
+│   └── dev.js
+│
+├── frontend/
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── eslint.config.js
+│   ├── vite.config.js
+│   ├── index.html
+│   ├── README.md
+│   ├── public/
+│   │
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── App.css
+│       ├── index.css
+│       │
+│       ├── pages/
+│       │   ├── Login.jsx
+│       │   ├── Signup.jsx
+│       │   └── TradingTerminal.jsx
+│       │
+│       ├── components/
+│       │   ├── ProtectedRoute.jsx
+│       │   ├── PublicRoute.jsx
+│       │   ├── OrderPanel.jsx
+│       │   ├── TradingViewChart.jsx
+│       │   ├── TradingJournal.jsx
+│       │   └── TraderPsychology.jsx
+│       │
+│       ├── context/
+│       │   └── AuthContext.jsx
+│       │
+│       ├── hooks/
+│       │   └── useAuth.js
+│       │
+│       ├── services/
+│       │   ├── apiClient.js
+│       │   ├── authService.js
+│       │   ├── tradeService.js
+│       │   ├── psychologyService.js
+│       │   └── priceService.js
+│       │
+│       ├── utils/
+│       │   └── tradingCalculations.js
+│       │
+│       └── assets/
+│
+├── backend/
+│   ├── app.py
+│   ├── config.py
+│   ├── package.json
+│   ├── requirements.txt
+│   ├── view_users.py
+│   ├── view_trades.py
+│   │
+│   ├── database/
+│   │   ├── connection.py
+│   │   └── trading_app.db
+│   │
+│   ├── models/
+│   │   └── user.py
+│   │
+│   ├── routes/
+│   │   ├── auth.py
+│   │   ├── trading.py
+│   │   ├── journal.py
+│   │   ├── psychology.py
+│   │   ├── market.py
+│   │   └── heartRate.py
+│   │
+│   ├── services/
+│   │   ├── tradeEngine.py
+│   │   ├── feature_extractor.py
+│   │   ├── psychology_predictor.py
+│   │   ├── psychology_schema.py
+│   │   ├── hybridPsychologyService.py
+│   │   ├── psychologyRepository.py
+│   │   ├── journalRepository.py
+│   │   ├── reinforcementLearning.py
+│   │   ├── mlPredictor.py
+│   │   ├── heartRateAnalyzer.py
+│   │   ├── capitalAllocator.py
+│   │   └── binanceService.py
+│   │
+│   ├── tests/
+│   │   └── test_feature_extractor.py
+│   │
+│   └── trading_journal.db
+│
+└── TraderPsychologyAI/
+    ├── __init__.py
+    │
+    ├── data/
+    │   ├── raw/
+    │   │   └── trader_psychology_dataset_10000.csv
+    │   └── processed/
+    │       └── trader_psychology_dataset_10000_processed.csv
+    │
+    ├── models/
+    │   ├── feature_columns.json
+    │   ├── model_metadata.json
+    │   └── [trained_model.pkl]
+    │
+    ├── reports/
+    │   ├── training_metrics.json
+    │   └── feature_importance.csv
+    │
+    └── src/
+        ├── __init__.py
+        ├── config.py
+        ├── train.py
+        ├── predict.py
+        ├── evaluate.py
+        ├── preprocess.py
+        ├── feature_engineering.py
+        ├── model_utils.py
+        ├── reporting.py
+        ├── validate_dataset.py
+        └── __pycache__/
+
+
+==================================================
+FILE COUNT SUMMARY
+==================================================
+
+Frontend: 29 files
+  - Pages: 3
+  - Components: 6
+  - Services: 5
+  - Utils: 1
+  - Hooks: 1
+  - Context: 1
+  - Config/Build: 4
+  - Assets/Public: 1
+  - CSS: 2
+  - Entry Points: 5
+
+Backend: 38 files
+  - Routes: 6
+  - Services: 12
+  - Models: 1
+  - Database: 2
+  - Config: 2
+  - Tests: 1
+  - View Files: 2
+  - Dependencies: 2
+  - Other: 10
+
+ML Pipeline (TraderPsychologyAI): 18 files
+  - Source Code: 11
+  - Data: 2
+  - Models/Config: 3
+  - Reports: 2
+
+Root: 4 files
+  - package.json, package-lock.json, PROJECT_ARCHITECTURE.md, scripts/dev.js
+
+TOTAL: ~89 files + databases
+
+
+==================================================
+KEY TECHNOLOGIES & DEPENDENCIES
+==================================================
+
+FRONTEND:
+  - React 19.2.6
+  - React Router 7.18.1
+  - Vite 8.0.12
+  - Lightweight Charts 5.2.0
+  - Lucide React 1.23.0
+  - ESLint 10.3.0
+
+BACKEND:
+  - FastAPI (latest)
+  - Uvicorn
+  - Pydantic (with email validation)
+  - Requests (HTTP client)
+  - NumPy
+  - Pandas
+  - Scikit-learn 1.6.1
+  - Joblib (model serialization)
+
+ML PIPELINE:
+  - Scikit-learn (RandomForest MultiOutput)
+  - Pandas (data processing)
+  - NumPy (numerical operations)
+  - Joblib (model I/O)
+
+DATABASES:
+  - SQLite 3 (WAL mode enabled)
+    - trading_app.db (users table)
+    - trading_journal.db (trades table with user_id index)
+    - psychology_profile.db (psychology + RL state)
+
+
+==================================================
+MAIN DATA MODELS
+==================================================
+
+USER:
+  {
+    id: INTEGER PRIMARY KEY
+    username: TEXT
+    email: TEXT UNIQUE
+    password_hash: TEXT (PBKDF2)
+    balance: REAL (100,000 initial)
+    equity: REAL
+    available_balance: REAL
+    used_margin: REAL
+    realized_pnl: REAL
+    unrealized_pnl: REAL
+    created_at: TEXT
+  }
+
+TRADE:
+  {
+    journal_id: INTEGER PRIMARY KEY
+    id: TEXT (unique per user)
+    user_id: INTEGER
+    symbol: TEXT (BTCUSDT)
+    side: TEXT (buy/sell)
+    qty: REAL
+    leverage: REAL (1/10/25/50/100/200)
+    take_profit: REAL (nullable)
+    stop_loss: REAL (nullable)
+    fill: REAL (entry price)
+    status: TEXT (open/filled/closed)
+    pnl: REAL
+    placed: TEXT (entry timestamp)
+    closed: TEXT (exit timestamp)
+    exit_reason: TEXT (Manual Exit/Take Profit/Stop Loss)
+    updated_at: TEXT
+  }
+
+PSYCHOLOGY PROFILE:
+  {
+    discipline: REAL (0-100)
+    fomo: REAL (0-100)
+    emotional: REAL (0-100)
+    revenge: REAL (0-100)
+    overtrading: REAL (0-100)
+    risk: REAL (0-100)
+    performance_score: REAL (0-100)
+    rf_prediction: JSON
+    rl_insights: JSON
+    analyzed_trades: INTEGER
+    timestamp: TEXT
+  }
+
+RL STATE:
+  {
+    decision_quality: REAL ([-1, 1] Q-value)
+    risk_control: REAL ([-1, 1])
+    discipline: REAL ([-1, 1])
+    overtrading_control: REAL ([-1, 1])
+    revenge_control: REAL ([-1, 1])
+    fomo_control: REAL ([-1, 1])
+    execution_quality: REAL ([-1, 1])
+    sizing_consistency: REAL ([-1, 1])
+    trade_count: INTEGER
+    learning_rate: REAL
+    reward_avg: REAL
+    last_trade_id: TEXT
+  }
+
+ML FEATURES (42 total):
+  - Trade Count Metrics: total_trades, filled_trades, win_rate_last_10, win_trades_total
+  - Risk Metrics: avg_risk_per_trade, avg_reward_per_trade, max_drawdown, consecutive_losses
+  - Behavioral Patterns: revenge_trades_count, fomo_trades_count, recovery_time, trades_per_day
+  - Protection Usage: TP_used, SL_used, TP_Executed, SL_Executed, TP_ManualExit, SL_ManualExit
+  - Emotional Indicators: avg_trade_duration, manual_exits
+  - + 26 more features
+
+ML TARGETS (6 psychology scores):
+  1. discipline (0-100)
+  2. fomo (0-100)
+  3. emotional (0-100)
+  4. revenge (0-100)
+  5. overtrading (0-100)
+  6. risk (0-100)
+
+
+==================================================
+API ENDPOINTS
+==================================================
+
+AUTH:
+  POST   /api/auth/register      - Create user account
+  POST   /api/auth/login         - Authenticate user
+  GET    /api/auth/profile       - Get user profile
+
+TRADING:
+  POST   /api/trading/buy        - Create long position
+  POST   /api/trading/sell       - Create short position
+  POST   /api/trading/exit       - Close position
+
+JOURNAL:
+  GET    /api/journal            - Get user trades (header: X-User-Id)
+  PUT    /api/journal            - Save/update trades (header: X-User-Id)
+
+PSYCHOLOGY:
+  GET    /api/psychology/status  - Check ML model status
+  POST   /api/psychology/predict - Predict psychology from trades
+
+MARKET:
+  GET    /api/market/btc-price   - Current BTC price (Binance)
+  GET    /api/market/candles     - Candlestick data (Binance)
+
+HEART RATE:
+  (Not yet implemented)
+
+
+==================================================
+DATA FLOW SUMMARY
+==================================================
+
+1. USER REGISTERS/LOGS IN
+   Frontend (Login.jsx) 
+   → authService.loginUser() 
+   → POST /api/auth/login 
+   → routes.auth.login() 
+   → models.user.find_user_by_email() 
+   → SQLite: trading_app.db
+   → Password verification
+   → Return user object
+
+2. USER SUBMITS BUY/SELL ORDER
+   Frontend (OrderPanel.jsx) 
+   → tradeService.buyOrder() 
+   → POST /api/trading/buy 
+   → routes.trading.buy_order() 
+   → services.tradeEngine.buy() 
+   → Create trade object (in-memory)
+   → Return trade
+
+3. USER SAVES JOURNAL
+   Frontend (TradingTerminal.jsx) 
+   → tradeService.saveJournalTrades() 
+   → PUT /api/journal 
+   → routes.journal.save_journal() 
+   → journalRepository.upsert_trades() 
+   → SQLite: trading_journal.db (persist trades)
+   → hybridPsychologyService.analyze_trade_history() 
+   → feature_extractor.extract_feature_map() (42 features)
+   → psychology_predictor.predict_psychology() (RandomForest inference)
+   → reinforcementLearning.update_state() (RL Q-value updates)
+   → psychologyRepository.save_profile() (save predictions)
+   → Return psychology response
+
+4. FRONTEND DISPLAYS PSYCHOLOGY
+   TraderPsychology.jsx renders 6 scores + performance metrics
+
+
+==================================================
+LEARNING PATH (35 Files)
+==================================================
+
+BEGINNER (1.5 hours):
+  1. App.jsx - Routing setup
+  2. AuthContext.jsx - Global auth state
+  3. Login.jsx, Signup.jsx - Auth UI
+  4. backend/app.py - FastAPI setup
+  5. routes/auth.py - Auth endpoints
+  6. models/user.py - User data
+  7. database/connection.py - SQLite wrapper
+  8. tradingCalculations.js - Trading math
+
+INTERMEDIATE (2.5 hours):
+  9. tradeEngine.py - Trade execution
+  10. routes/trading.py - Trading endpoints
+  11. OrderPanel.jsx - Order form UI
+  12. TradingTerminal.jsx - Main dashboard
+  13. journalRepository.py - Trade persistence
+  14. routes/journal.py - Journal endpoints
+  15. TradingJournal.jsx - Trade history UI
+  16. routes/market.py + TradingViewChart.jsx - Price data
+
+ADVANCED (3.5 hours):
+  17. feature_extractor.py - 42 feature extraction
+  18. psychology_schema.py - ML config
+  19. TraderPsychologyAI/src/config.py - ML constants
+  20. train.py - Model training
+  21. feature_engineering.py - Derived features
+  22. preprocess.py - Data preprocessing
+  23. psychology_predictor.py - Model inference
+  24. predict.py - Inference service
+  25. reinforcementLearning.py - RL learning (HARDEST)
+  26. hybridPsychologyService.py - Psychology orchestration
+  27. psychologyRepository.py - Psychology persistence
+  28. routes/psychology.py - Psychology endpoints
+  29. TraderPsychology.jsx - Psychology UI
+
+EXPERT (1 hour):
+  30. apiClient.js - HTTP wrapper
+  31. authService.js - Auth API calls
+  32. tradeService.js - Journal API calls
+  33. psychologyService.js - Psychology API calls
+  34. test_feature_extractor.py - Unit tests
+  35. scripts/dev.js - Dev environment
+
+
+==================================================
+CRITICAL DEPENDENCIES
+==================================================
+
+Frontend → Backend:
+  - authService.loginUser() → POST /api/auth/login
+  - tradeService.getJournalTrades() → GET /api/journal
+  - tradeService.saveJournalTrades() → PUT /api/journal
+  - psychologyService.predictPsychology() → POST /api/psychology/predict
+  - priceService.subscribeBTCPrice() → WebSocket
+
+Backend → ML:
+  - psychology_predictor.predict_psychology() → TraderPsychologyAI.src.predict
+  - feature_extractor → TraderPsychologyAI.src.config (FEATURE_NAMES, TARGET_NAMES)
+
+Backend → Database:
+  - connection.get_db_connection() → SQLite
+  - journalRepository → trading_journal.db
+  - psychologyRepository → psychology_profile.db
+  - models.user → trading_app.db
+
+
+==================================================
+NO CIRCULAR DEPENDENCIES ✓
+==================================================
+
+Clean dependency chain:
+  - Frontend Components → Services → apiClient → Backend
+  - Backend Routes → Services → Database
+  - ML Pipeline: Data → Features → Model → Prediction
+
+
+==================================================
+EXTERNAL APIS
+==================================================
+
+Binance API:
+  - https://api.binance.com/api/v3/ticker/price
+  - https://api.binance.com/api/v3/klines
+  - Used by: routes/market.py (GET /api/market/btc-price, /api/market/candles)
+  - Consumed by: TradingViewChart.jsx (price updates)
+
+WebSocket (Future):
+  - Real-time price stream (not yet fully implemented)
+
+
+==================================================
+CONFIGURATION FILES
+==================================================
+
+Frontend:
+  - vite.config.js (build config)
+  - eslint.config.js (linting rules)
+  - package.json (dependencies, scripts)
+  - .env (if created - API base URL)
+
+Backend:
+  - config.py (empty - can add env vars)
+  - requirements.txt (Python dependencies)
+  - package.json (npm scripts for running)
+
+ML:
+  - TraderPsychologyAI/src/config.py (model config, paths, hyperparameters)
+
+Root:
+  - .vscode/settings.json (workspace settings)
+  - scripts/dev.js (run frontend + backend)
+
+
+==================================================
+DATABASE PERSISTENCE STRATEGY
+==================================================
+
+1. trading_app.db - User credentials & account info
+   - Created on first backend startup
+   - Persists across sessions
+   - Access: database/connection.py → initialize_database()
+
+2. trading_journal.db - Trade history
+   - Created on first backend startup
+   - Grows with each saved trade
+   - Indexes: idx_trades_user_id, idx_trades_user_order_id
+   - Access: services/journalRepository.py → init_journal_db()
+
+3. psychology_profile.db - Predictions & RL state
+   - Created on first backend startup
+   - One record per psychology analysis
+   - Access: services/psychologyRepository.py → init_psychology_db()
+
+4. Trained Model - ML model artifact
+   - Location: TraderPsychologyAI/models/trained_model.pkl
+   - Size: ~100-200MB (350 RandomForest trees)
+   - Created by: TraderPsychologyAI/src/train.py
+   - Loaded by: TraderPsychologyAI/src/predict.py
+   - Used by: backend/services/psychology_predictor.py
+
+
+==================================================
+DEPLOYMENT CONSIDERATIONS
+==================================================
+
+Frontend:
+  - Build: npm run build → creates dist/ folder
+  - Serve: Static files via nginx/vercel/netlify
+  - Env vars: API_BASE_URL
+
+Backend:
+  - Run: uvicorn app:app --host 0.0.0.0 --port 8001
+  - Databases: SQLite files (need persistent storage)
+  - ML Model: Must be loaded on startup
+
+ML Model:
+  - Training: Run train.py once to create trained_model.pkl
+  - Deployment: Copy pkl file to production
+  - Size: Plan disk space for ~200MB model + databases
+
+
+==================================================
+TESTING STRATEGY
+==================================================
+
+Unit Tests:
+  - backend/tests/test_feature_extractor.py (feature validation)
+
+Integration Testing:
+  - Manual testing via frontend UI
+  - API testing with Postman/Insomnia
+
+Performance Testing:
+  - Feature extraction speed (42 features from N trades)
+  - Model inference time (RandomForest prediction)
+  - Database query performance (index validation)
+
+
+==================================================
+FUTURE ENHANCEMENTS
+==================================================
+
+1. Real-time WebSocket price stream (partially implemented)
+2. Heart rate sensor integration (heartRate.py - stub)
+3. Capital allocation optimization (capitalAllocator.py - stub)
+4. Binance live trading integration (binanceService.py - stub)
+5. More ML targets (other personality metrics)
+6. Mobile app (React Native)
+7. Cloud deployment (AWS/Azure)
+8. Multi-user real trading (current: paper trading only)
+9. Advanced analytics & reporting
+10. Telegram/Discord notifications
+
