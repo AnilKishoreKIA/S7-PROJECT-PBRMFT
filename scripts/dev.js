@@ -5,7 +5,37 @@ const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
 const isWindows = process.platform === "win32";
-const backendPython = path.join(root, "backend", "venv", "Scripts", isWindows ? "python.exe" : "python");
+const fs = require("node:fs");
+
+const pythonCandidates = isWindows
+  ? [path.join(root, "backend", "venv", "Scripts", "python.exe"), path.join(root, "backend", ".venv", "Scripts", "python.exe")]
+  : [path.join(root, "backend", ".venv", "bin", "python"), path.join(root, "backend", "venv", "bin", "python")];
+
+function ensureBackendPython() {
+  const existing = pythonCandidates.find((candidate) => fs.existsSync(candidate));
+  if (existing) {
+    return existing;
+  }
+
+  const { execFileSync } = require("node:child_process");
+  const venvDir = path.join(root, "backend", ".venv");
+  const systemPython = isWindows ? "python" : "python3";
+
+  console.log("[setup] Creating Python virtual environment...");
+  execFileSync(systemPython, ["-m", "venv", venvDir], { stdio: "inherit" });
+
+  const venvPython = isWindows ? path.join(venvDir, "Scripts", "python.exe") : path.join(venvDir, "bin", "python");
+
+  console.log("[setup] Installing backend requirements...");
+  execFileSync(venvPython, ["-m", "pip", "install", "-r", path.join(root, "backend", "requirements.txt")], {
+    stdio: "inherit",
+  });
+
+  return venvPython;
+}
+
+const backendPython = ensureBackendPython();
+const backendPythonPath = [path.join(root, "backend"), path.join(root, "backend", "services")].join(path.delimiter);
 const viteBin = path.join(root, "frontend", "node_modules", "vite", "bin", "vite.js");
 
 function getAvailablePort(startPort, maxAttempts = 20) {
@@ -58,20 +88,20 @@ function waitForBackend(url, timeoutMs = 10000) {
 
 async function start() {
   const backendPort = await getAvailablePort(8001);
-  const requestedFrontendPort = Number(process.env.FRONTEND_PORT || 5173);
-  const frontendPort = await getAvailablePort(Number.isFinite(requestedFrontendPort) ? requestedFrontendPort : 5173);
+  const requestedFrontendPort = Number(process.env.FRONTEND_PORT || process.env.DEV_PORT || 3000);
+  const frontendPort = await getAvailablePort(Number.isFinite(requestedFrontendPort) ? requestedFrontendPort : 3000);
   const backendUrl = `http://127.0.0.1:${backendPort}`;
   const processes = [
     {
       name: "backend",
       command: backendPython,
       args: ["-m", "uvicorn", "app:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", String(backendPort)],
-      env: { ...process.env, PORT: String(backendPort), VITE_API_PROXY_TARGET: backendUrl },
+      env: { ...process.env, PORT: String(backendPort), VITE_API_PROXY_TARGET: backendUrl, PYTHONPATH: backendPythonPath },
     },
     {
       name: "frontend",
       command: process.execPath,
-      args: [viteBin, "--host", "127.0.0.1", "--port", frontendPort],
+      args: [viteBin, "--host", "0.0.0.0", "--port", frontendPort],
       cwd: path.join(root, "frontend"),
       env: { ...process.env, VITE_API_PROXY_TARGET: backendUrl },
     },
